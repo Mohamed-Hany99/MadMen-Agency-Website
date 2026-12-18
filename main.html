@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MadMen Agency — التسويق وصناعة المحتوى للأطباء والعيادات والشخصيات العامة</title>
+  <meta name="description" content="وكالة MadMen للتسويق والإنتاج الإعلامي منذ 2015. نحوّل المشاهدات إلى حجوزات حقيقية للأطباء والعيادات والشيفات والمطاعم والشخصيات العامة.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#B81D29',
+              hover: '#96141F',
+              glow: 'rgba(184, 29, 41, 0.16)',
+            },
+            clinic: {
+              DEFAULT: '#0F5C73',
+              light: '#E8F3F6',
+            },
+          },
+          fontFamily: {
+            display: ['"Cairo"', 'sans-serif'],
+            body: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F7;
+      --bg-alt: #F3F0EB;
+      --surface: #FFFFFF;
+      --surface-elevated: #FFFFFF;
+      --border: #E6E0D8;
+      --border-strong: #D3C9BD;
+      --text: #1B1817;
+      --text-muted: #5C5552;
+      --text-subtle: #7C736E;
+      --accent: #B81D29;
+      --accent-hover: #96141F;
+      --accent-soft: #FCEEEF;
+      --teal: #0F5C73;
+      --teal-soft: #E8F3F6;
+      --dark-panel: #151212;
+      --dark-panel-soft: #1E1A1A;
+      --dark-panel-border: #2F2929;
+      --header-bg: rgba(250, 249, 247, 0.84);
+      --shadow-sm: 0 4px 14px rgba(27, 24, 23, 0.04);
+      --shadow-md: 0 12px 32px rgba(27, 24, 23, 0.07);
+      --shadow-lg: 0 24px 60px rgba(27, 24, 23, 0.12);
+    }
+
+    html.dark {
+      --bg: #110F0F;
+      --bg-alt: #181515;
+      --surface: #1E1A1A;
+      --surface-elevated: #242020;
+      --border: #2F2929;
+      --border-strong: #423A3A;
+      --text: #F4EFEA;
+      --text-muted: #B9B0A9;
+      --text-subtle: #8F867F;
+      --accent: #E03A46;
+      --accent-hover: #C82834;
+      --accent-soft: rgba(224, 58, 70, 0.14);
+      --teal: #4FB0CE;
+      --teal-soft: rgba(79, 176, 206, 0.14);
+      --dark-panel: #0B0909;
+      --dark-panel-soft: #161313;
+      --dark-panel-border: #292323;
+      --header-bg: rgba(17, 15, 15, 0.86);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      transition: background-color 300ms ease, color 300ms ease;
+      overflow-x: clip;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    /* Semantic helper classes */
+    .bg-page { background-color: var(--bg); }
+    .bg-alt { background-color: var(--bg-alt); }
+    .bg-card { background-color: var(--surface); }
+    .bg-dark-panel { background-color: var(--dark-panel); }
+    .bg-dark-soft { background-color: var(--dark-panel-soft); }
+    .border-soft { border-color: var(--border); }
+    .border-strong { border-color: var(--border-strong); }
+    .border-dark-soft { border-color: var(--dark-panel-border); }
+    .text-main { color: var(--text); }
+    .text-muted { color: var(--text-muted); }
+    .text-subtle { color: var(--text-subtle); }
+    .text-accent { color: var(--accent); }
+    .bg-accent { background-color: var(--accent); }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+    .text-teal { color: var(--teal); }
+    .bg-teal-soft { background-color: var(--teal-soft); }
+    .shadow-soft { box-shadow: var(--shadow-sm); }
+    .shadow-card { box-shadow: var(--shadow-md); }
+    .shadow-float { box-shadow: var(--shadow-lg); }
+
+    .glass-header {
+      background-color: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: all 250ms ease;
+    }
+
+    .glass-float-card {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(230, 224, 216, 0.9);
+      box-shadow: var(--shadow-lg);
+    }
+    html.dark .glass-float-card {
+      background-color: rgba(30, 26, 26, 0.9);
+      border-color: rgba(66, 58, 58, 0.9);
+    }
+
+    /* Scroll Progress */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(270deg, #B81D29, #E05A47);
+      z-index: 60;
+      transition: width 80ms linear;
+    }
+
+    /* Button shimmer effect */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, box-shadow 200ms ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(184, 29, 41, 0.28);
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+      transform: translateX(120%);
+      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn-primary:hover::after {
+      transform: translateX(-120%);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Interactive card hover */
+    .hover-lift {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease, border-color 280ms ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    /* Soft ambient hero background */
+    .hero-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.45;
+      z-index: 0;
+    }
+    html.dark .hero-orb { opacity: 0.2; }
+
+    @keyframes slowFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes slowFloatReverse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(8px); }
+    }
+    .animate-float { animation: slowFloat 6s ease-in-out infinite; }
+    .animate-float-delay { animation: slowFloatReverse 7s ease-in-out infinite 0.8s; }
+
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.9); }
+    }
+    .animate-rec { animation: recPulse 1.8s ease-in-out infinite; }
+
+    @keyframes waPulse {
+      0% { transform: scale(1); opacity: 0.55; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .wa-ring::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #25D366;
+      z-index: -1;
+      animation: waPulse 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+
+    /* Marquee ribbon */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1), transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 80ms; }
+    .reveal-delay-2 { transition-delay: 160ms; }
+    .reveal-delay-3 { transition-delay: 240ms; }
+    .reveal-delay-4 { transition-delay: 320ms; }
+
+    /* Highlight brush underline */
+    .draw-line path {
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      animation: drawUnderline 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    }
+    @keyframes drawUnderline {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Smooth accordion */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner { overflow: hidden; }
+    .accordion-icon { transition: transform 280ms ease; }
+    .accordion-item[data-open="true"] .accordion-icon { transform: rotate(180deg); }
+
+    /* Active pill state */
+    .pill-option {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-muted);
+      transition: all 200ms ease;
+    }
+    .pill-option:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .pill-option[aria-pressed="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(184, 29, 41, 0.22);
+    }
+
+    /* Filter tabs */
+    .tab-btn {
+      color: var(--text-muted);
+      transition: all 220ms ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(184, 29, 41, 0.22);
+    }
+
+    /* Card filtering transition */
+    .case-card {
+      transition: opacity 280ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+    }
+    .case-card.is-hidden-anim {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    /* Camera viewfinder corner brackets */
+    .vf-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+    }
+
+    /* Modal backdrop transition */
+    #case-modal {
+      transition: opacity 240ms ease;
+    }
+    #case-modal[data-open="false"] {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #case-modal[data-open="true"] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #case-modal .modal-panel {
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px) scale(0.97);
+    }
+    #case-modal[data-open="true"] .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Form inputs */
+    .field-input {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .field-input::placeholder { color: var(--text-subtle); }
+    .field-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      outline: none;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="antialiased pb-20 md:pb-0">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header id="main-header" class="glass-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+        <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#C81E2B] to-[#8F111C] text-white flex items-center justify-center font-display font-black text-lg tracking-tight shadow-soft group-hover:scale-105 transition-transform duration-200" aria-hidden="true">
+          MM
+        </span>
+        <div class="flex flex-col leading-tight">
+          <span class="font-display font-extrabold text-xl text-main">MadMen</span>
+          <span dir="ltr" class="font-mono text-xs text-subtle text-right">@madmenegypt</span>
+        </div>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-7">
+        <a href="#sectors" class="text-sm font-semibold text-muted hover:text-main transition-colors">قطاعاتنا</a>
+        <a href="#services" class="text-sm font-semibold text-muted hover:text-main transition-colors">خدماتنا</a>
+        <a href="#process" class="text-sm font-semibold text-muted hover:text-main transition-colors">آلية العمل</a>
+        <a href="#estimator" class="text-sm font-semibold text-muted hover:text-main transition-colors">احسب خطتك</a>
+        <a href="#proof" class="text-sm font-semibold text-muted hover:text-main transition-colors">النتائج</a>
+        <a href="#faq" class="text-sm font-semibold text-muted hover:text-main transition-colors">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Eye-Care Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="تبديل الوضع المريح للعين" title="تبديل الوضع الفاتح / الليلي" class="w-10 h-10 rounded-full border border-soft bg-card text-muted hover:text-main hover:border-strong flex items-center justify-center transition-colors">
+          <span id="theme-icon" class="material-symbols-outlined text-xl" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <a href="#book" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-primary text-sm font-semibold">
+          <span>احجز استشارة مجانية</span>
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden w-10 h-10 rounded-full border border-soft bg-card text-main flex items-center justify-center">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" hidden class="lg:hidden border-t border-soft bg-card px-5 py-5">
+      <nav aria-label="قائمة الموبايل" class="flex flex-col gap-3">
+        <a href="#sectors" class="mobile-nav-link py-2 text-base font-semibold text-main border-b border-soft">قطاعاتنا</a>
+        <a href="#services" class="mobile-nav-link py-2 text-base font-semibold text-main border-b border-soft">خدماتنا</a>
+        <a href="#process" class="mobile-nav-link py-2 text-base font-semibold text-main border-b border-soft">آلية العمل</a>
+        <a href="#estimator" class="mobile-nav-link py-2 text-base font-semibold text-main border-b border-soft">احسب خطتك</a>
+        <a href="#proof" class="mobile-nav-link py-2 text-base font-semibold text-main border-b border-soft">النتائج وإثبات العمل</a>
+        <a href="#faq" class="mobile-nav-link py-2 text-base font-semibold text-main border-b border-soft">الأسئلة الشائعة</a>
+        <a href="#book" class="mobile-nav-link mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full btn-primary text-sm font-semibold">
+          <span>احجز استشارة مجانية</span>
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+      <!-- Calm ambient light orbs -->
+      <div class="hero-orb w-80 h-80 bg-[#F3C8CC] -top-20 right-[-6%]" aria-hidden="true"></div>
+      <div class="hero-orb w-96 h-96 bg-[#CDE4EB] bottom-0 left-[-8%]" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Right Copy Column -->
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <div class="reveal is-visible">
+            <span class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-card border border-soft shadow-soft text-xs font-semibold text-muted">
+              <span class="w-2 h-2 rounded-full bg-accent animate-rec shrink-0" aria-hidden="true"></span>
+              <span>تأسست 2015 • شريك النمو للأطباء والعيادات والشخصيات العامة</span>
+            </span>
+          </div>
+
+          <h1 class="reveal is-visible reveal-delay-1 font-display font-black text-4xl sm:text-5xl lg:text-[54px] leading-[1.22] text-main">
+            نحوّل حضورك الرقمي إلى
+            <span class="relative inline-block text-accent whitespace-nowrap">
+              حجوزات حقيقية
+              <svg class="draw-line absolute -bottom-2 right-0 w-full h-3.5 text-accent/70" viewBox="0 0 260 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 10.5C68 3.5 188 1.5 257 9.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            كل يوم
+          </h1>
+
+          <p class="reveal is-visible reveal-delay-2 text-lg leading-relaxed text-muted max-w-xl">
+            وكالة MadMen تتولى التخطيط، كتابة السكريبتات، التصوير السينمائي داخل موقعك، وإدارة الإعلانات الممولة — عشان تبني ثقة جمهورك وتملأ جدول حجوزاتك بدون تشتيت.
+          </p>
+
+          <!-- CTAs -->
+          <div class="reveal is-visible reveal-delay-3 flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#book" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full btn-primary text-base font-bold">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">calendar_month</span>
+              <span>احجز تحليل مجاني لحسابك</span>
+            </a>
+
+            <a href="#estimator" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full btn-secondary text-base font-semibold">
+              <span class="material-symbols-outlined text-xl text-accent" aria-hidden="true">auto_awesome</span>
+              <span>احسب خطتك في 20 ثانية</span>
+            </a>
+          </div>
+
+          <!-- Micro-reassurance -->
+          <div class="reveal is-visible reveal-delay-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-subtle">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base text-teal" aria-hidden="true">check_circle</span>
+              بدون أي التزام تعاقدي
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base text-teal" aria-hidden="true">check_circle</span>
+              رد وخطة مبدئية خلال 24 ساعة
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base text-teal" aria-hidden="true">check_circle</span>
+              تصوير احترافي في موقعك
+            </span>
+          </div>
+
+          <!-- Animated KPI Strip -->
+          <div class="reveal is-visible reveal-delay-4 grid grid-cols-3 gap-4 pt-6 mt-2 border-t border-soft">
+            <div class="flex flex-col gap-0.5">
+              <span dir="ltr" class="font-display font-black text-2xl sm:text-3xl text-accent tabular-nums text-right count-up" data-target="120" data-prefix="+" data-suffix="">+120</span>
+              <span class="text-xs sm:text-sm text-muted">عيادة ومشروع ناجح</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span dir="ltr" class="font-display font-black text-2xl sm:text-3xl text-main tabular-nums text-right count-up" data-target="45" data-prefix="+" data-suffix="M">+45M</span>
+              <span class="text-xs sm:text-sm text-muted">مشاهدة عضوية حقيقية</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span dir="ltr" class="font-display font-black text-2xl sm:text-3xl text-main tabular-nums text-right count-up" data-target="11" data-prefix="+" data-suffix="">+11</span>
+              <span class="text-xs sm:text-sm text-muted">سنة خبرة في مصر</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left Visual Viewfinder Column -->
+        <div class="lg:col-span-6 relative reveal is-visible reveal-delay-2">
+          <div class="relative rounded-3xl p-3 bg-card border border-soft shadow-float">
+            <div class="relative rounded-2xl overflow-hidden bg-dark-panel aspect-[4/3]">
+              <!-- لاستبدالها بصورتك المحلية (شخص ببدلة يتصور بكاميرا): غيّر المسار إلى images/hero-shoot.jpg -->
+              <img
+                src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80"
+                alt="تصوير وإنتاج محتوى احترافي لشخصية قيادية داخل موقع العمل"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                onerror="this.style.opacity='0.2';"
+              >
+              <!-- Subtle cinematic gradient overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/25 pointer-events-none"></div>
+
+              <!-- Viewfinder Corner Brackets -->
+              <span class="vf-corner top-4 right-4 border-t-2 border-r-2 rounded-tr-md" aria-hidden="true"></span>
+              <span class="vf-corner top-4 left-4 border-t-2 border-l-2 rounded-tl-md" aria-hidden="true"></span>
+              <span class="vf-corner bottom-4 right-4 border-b-2 border-r-2 rounded-br-md" aria-hidden="true"></span>
+              <span class="vf-corner bottom-4 left-4 border-b-2 border-l-2 rounded-bl-md" aria-hidden="true"></span>
+
+              <!-- REC Status Pill -->
+              <div class="absolute top-6 right-7 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-mono" dir="ltr">
+                <span class="w-2 h-2 rounded-full bg-[#EF4444] animate-rec"></span>
+                <span>REC • 4K 60FPS</span>
+              </div>
+
+              <!-- Bottom Frame Caption -->
+              <div class="absolute bottom-6 inset-x-7 flex items-end justify-between gap-3 text-white">
+                <div>
+                  <p class="font-display font-bold text-base">إنتاج سينمائي داخل موقعك</p>
+                  <p class="text-xs text-white/80">سكريبتات جاهزة • إضاءة وصوت احترافي • مونتاج ريلز</p>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-md text-xs font-semibold">
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">videocam</span>
+                  جاهز للنشر
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Proof Badge 1 -->
+          <div class="hidden sm:flex glass-float-card animate-float absolute -bottom-6 -right-4 rounded-2xl p-3.5 items-center gap-3 max-w-[240px]">
+            <span class="w-11 h-11 rounded-xl bg-teal-soft text-teal flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">trending_up</span>
+            </span>
+            <div class="flex flex-col leading-tight">
+              <span dir="ltr" class="font-display font-black text-lg text-main text-right">+340%</span>
+              <span class="text-xs text-muted">زيادة الحجوزات في 90 يوماً</span>
+            </div>
+          </div>
+
+          <!-- Floating Proof Badge 2 -->
+          <div class="hidden sm:flex glass-float-card animate-float-delay absolute -top-5 -left-3 rounded-2xl px-4 py-3 items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-accent-soft text-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">verified</span>
+            </span>
+            <span class="text-xs font-bold text-main">نتائج موثقة بالأرقام</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST MARQUEE BAND -->
+    <div class="bg-dark-panel text-white/85 py-4 border-y border-dark-soft overflow-hidden marquee-wrapper" aria-label="التخصصات والمنصات">
+      <div class="marquee-track" dir="ltr">
+        <div class="flex items-center gap-10 px-5 text-sm font-semibold whitespace-nowrap">
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Meta Business Ads</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>TikTok Creative</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Google Search Ads</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>عيادات الأسنان والتجميل</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>الجلدية والليزر</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>الشيفات والمطاعم الفاخرة</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>البودكاست والشخصيات العامة</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Instagram Reels</span>
+        </div>
+        <div class="flex items-center gap-10 px-5 text-sm font-semibold whitespace-nowrap" aria-hidden="true">
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Meta Business Ads</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>TikTok Creative</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Google Search Ads</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>عيادات الأسنان والتجميل</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>الجلدية والليزر</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>الشيفات والمطاعم الفاخرة</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>البودكاست والشخصيات العامة</span>
+          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Instagram Reels</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAIN VS SOLUTION SECTION -->
+    <section class="py-16 lg:py-24 bg-page">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto flex flex-col gap-3 mb-12">
+          <span class="text-xs font-bold text-accent tracking-wide">ليه أغلب الإعلانات مش بتجيب حجوزات؟</span>
+          <h2 class="font-display font-extrabold text-3xl lg:text-4xl text-main leading-tight">
+            الفرق بين النشر العشوائي ونظام MadMen
+          </h2>
+          <p class="text-base text-muted">
+            المشاهدات وحدها لا تدفع الفواتير. نبني لك منظومة متكاملة تضمن وصولك للعميل المستعد للحجز فعلاً.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Old Way -->
+          <div class="reveal rounded-3xl bg-alt border border-soft p-7 lg:p-9 flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-xl text-main">التسويق العشوائي التقليدي</span>
+              <span class="px-3 py-1 rounded-full bg-card border border-soft text-xs font-semibold text-subtle">نتائج ضعيفة</span>
+            </div>
+            <ul class="flex flex-col gap-4 text-sm sm:text-base text-muted">
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-xl text-subtle shrink-0 mt-0.5" aria-hidden="true">cancel</span>
+                <span>تصوير متقطع بدون خطة واضحة أو سكريبتات تخاطب مشكلة المريض أو العميل.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-xl text-subtle shrink-0 mt-0.5" aria-hidden="true">cancel</span>
+                <span>ميزانية إعلانات تُهدر على مشاهدات ورسائل غير مؤهلة لا تتحول إلى حجوزات.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-xl text-subtle shrink-0 mt-0.5" aria-hidden="true">cancel</span>
+                <span>استنزاف وقت الطبيب أو صاحب العمل في التفكير والتوجيه والمتابعة اليومية.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-xl text-subtle shrink-0 mt-0.5" aria-hidden="true">cancel</span>
+                <span>تقارير معقدة بدون رقم واضح لتكلفة الحجز الفعلي والعائد على الاستثمار.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- MadMen System -->
+          <div class="reveal reveal-delay-1 rounded-3xl bg-card border-2 border-[#B81D29]/35 p-7 lg:p-9 flex flex-col gap-5 shadow-card relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-l from-[#B81D29] to-[#E05A47]" aria-hidden="true"></div>
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-xl text-main">نظام النمو مع MadMen</span>
+              <span class="px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold">جاهز للتحويل</span>
+            </div>
+            <ul class="flex flex-col gap-4 text-sm sm:text-base text-main">
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-xl text-teal shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span>خطة محتوى وسكريبتات مصممة خصيصاً لبناء الثقة وإقناع الجمهور قبل التواصل.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-xl text-teal shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span>حملات Meta وTikTok وGoogle تستهدف الشريحة الباحثة عن خدمتك في منطقتك بدقة.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-xl text-teal shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span>جلسة تصوير واحدة في موقعك تكفي لإنتاج محتوى الشهر كاملاً بأقل مجهود منك.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-xl text-teal shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span>متابعة شفافة أسبوعية وشهرية لعدد الاستفسارات، تكلفة الحجز، ونمو الإيرادات.</span>
+              </li>
+            </ul>
+            <a href="#book" class="mt-2 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full btn-primary text-sm font-bold self-start">
+              <span>طبّق النظام على مشروعك</span>
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTORS BENTO GRID -->
+    <section id="sectors" class="py-16 lg:py-24 bg-alt border-y border-soft">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col gap-10">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-2xl flex flex-col gap-2.5">
+            <span class="text-xs font-bold text-accent">قطاعات نصنع فيها الفارق</span>
+            <h2 class="font-display font-extrabold text-3xl lg:text-4xl text-main">
+              استراتيجية مفصّلة لطبيعة جمهورك
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-muted max-w-md">
+            لا نستخدم قالباً واحداً للجميع؛ لكل قطاع لغة إقناع وتصوير تضمن أعلى ثقة وتحويل.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Featured Sector: Clinics -->
+          <article class="reveal lg:col-span-6 rounded-3xl bg-card border border-soft p-8 lg:p-10 flex flex-col justify-between gap-8 hover-lift shadow-soft">
+            <div class="flex flex-col gap-5">
+              <div class="flex items-center justify-between gap-3">
+                <span class="w-14 h-14 rounded-2xl bg-teal-soft text-teal flex items-center justify-center">
+                  <span class="material-symbols-outlined text-3xl" aria-hidden="true">medical_services</span>
+                </span>
+                <span class="px-3.5 py-1.5 rounded-full bg-teal-soft text-teal text-xs font-bold">
+                  التخصص الأساسي
+                </span>
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <h3 class="font-display font-extrabold text-2xl lg:text-3xl text-main">الأطباء والعيادات والمراكز الطبية</h3>
+                <p class="text-base leading-relaxed text-muted">
+                  نحوّل خبرتك الطبية إلى ريلز مبسطة وموثوقة تخاطب مخاوف المريض وتبني قراره بالحجز قبل أن يدخل العيادة، مدعومة بإعلانات موجهة لحالاتك الأعلى قيمة.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-alt text-xs font-semibold text-main">أسنان وزراعة</span>
+                <span class="px-3 py-1 rounded-full bg-alt text-xs font-semibold text-main">جلدية وليزر</span>
+                <span class="px-3 py-1 rounded-full bg-alt text-xs font-semibold text-main">جراحة وتجميل</span>
+                <span class="px-3 py-1 rounded-full bg-alt text-xs font-semibold text-main">مراكز متخصصة</span>
+              </div>
+            </div>
+            <div class="pt-5 border-t border-soft flex items-center justify-between gap-4">
+              <span class="text-sm font-semibold text-teal">أكثر من 120 عيادة وطبيب</span>
+              <button type="button" data-select-sector="clinic" class="sector-cta inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:gap-2.5 transition-all">
+                <span>اطلب خطة لعيادتك</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Chefs & Restaurants -->
+          <article class="reveal reveal-delay-1 lg:col-span-3 rounded-3xl bg-card border border-soft p-7 flex flex-col justify-between gap-6 hover-lift shadow-soft">
+            <div class="flex flex-col gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">restaurant</span>
+              </span>
+              <div class="flex flex-col gap-2">
+                <h3 class="font-display font-bold text-xl text-main">الشيفات والمطاعم</h3>
+                <p class="text-sm leading-relaxed text-muted">
+                  تصوير طعام سينمائي وإيقاع مونتاج شهي يرفع الانتشار العضوي ويحوّل المشاهدين إلى طلبات وزيارات يومية.
+                </p>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-soft flex items-center justify-between">
+              <span class="text-xs font-semibold text-subtle">وصفات • تغطية فروع</span>
+              <button type="button" data-select-sector="chef" class="sector-cta inline-flex items-center gap-1 text-xs font-bold text-accent hover:gap-2 transition-all">
+                <span>ابدأ الآن</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Public Figures -->
+          <article class="reveal reveal-delay-2 lg:col-span-3 rounded-3xl bg-card border border-soft p-7 flex flex-col justify-between gap-6 hover-lift shadow-soft">
+            <div class="flex flex-col gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">mic</span>
+              </span>
+              <div class="flex flex-col gap-2">
+                <h3 class="font-display font-bold text-xl text-main">الشخصيات العامة</h3>
+                <p class="text-sm leading-relaxed text-muted">
+                  صناعة حضور إعلامي مؤثر، إدارة بودكاست ومقاطع قصيرة، وجذب الرعايات والشراكات المناسبة لمكانتك.
+                </p>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-soft flex items-center justify-between">
+              <span class="text-xs font-semibold text-subtle">براند شخصي • إعلام</span>
+              <button type="button" data-select-sector="public" class="sector-cta inline-flex items-center gap-1 text-xs font-bold text-accent hover:gap-2 transition-all">
+                <span>ابدأ الآن</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-16 lg:py-24 bg-page">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col gap-12">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-2xl flex flex-col gap-2.5">
+            <span class="text-xs font-bold text-accent">من الفكرة إلى الحجز</span>
+            <h2 class="font-display font-extrabold text-3xl lg:text-4xl text-main">
+              كل ما تحتاجه في فريق واحد
+            </h2>
+          </div>
+          <a href="#book" class="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:gap-2.5 transition-all shrink-0">
+            <span>اطلب عرض باقة مخصص</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article class="reveal group rounded-3xl bg-card border border-soft p-6 flex flex-col justify-between gap-6 hover-lift shadow-soft">
+            <div class="flex flex-col gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-accent-soft text-accent group-hover:bg-[#B81D29] group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">videocam</span>
+              </span>
+              <h3 class="font-display font-bold text-xl text-main">إنتاج الريلز والفيديو</h3>
+              <p class="text-sm leading-relaxed text-muted">
+                كتابة سكريبتات سريعة الجذب، تصوير سينمائي داخل موقعك، ومونتاج يرفع معدل إكمال المشاهدة.
+              </p>
+            </div>
+            <span dir="ltr" class="pt-4 border-t border-soft text-xs font-mono text-subtle text-right">Reels • TikTok • Shorts</span>
+          </article>
+
+          <article class="reveal reveal-delay-1 group rounded-3xl bg-card border border-soft p-6 flex flex-col justify-between gap-6 hover-lift shadow-soft">
+            <div class="flex flex-col gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-accent-soft text-accent group-hover:bg-[#B81D29] group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">campaign</span>
+              </span>
+              <h3 class="font-display font-bold text-xl text-main">إعلانات ممولة دقيقة</h3>
+              <p class="text-sm leading-relaxed text-muted">
+                إدارة واختبار حملات Meta وTikTok وGoogle لخفض تكلفة الحجز الفعلي وتعظيم العائد.
+              </p>
+            </div>
+            <span dir="ltr" class="pt-4 border-t border-soft text-xs font-mono text-subtle text-right">Meta • TikTok • Google</span>
+          </article>
+
+          <article class="reveal reveal-delay-2 group rounded-3xl bg-card border border-soft p-6 flex flex-col justify-between gap-6 hover-lift shadow-soft">
+            <div class="flex flex-col gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-accent-soft text-accent group-hover:bg-[#B81D29] group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">calendar_today</span>
+              </span>
+              <h3 class="font-display font-bold text-xl text-main">إدارة الحسابات والنشر</h3>
+              <p class="text-sm leading-relaxed text-muted">
+                جدول نشر شهري، تصاميم متناسقة، ومراقبة مستمرة للتفاعل والرسائل والفرص الضائعة.
+              </p>
+            </div>
+            <span dir="ltr" class="pt-4 border-t border-soft text-xs font-mono text-subtle text-right">Strategy • Design</span>
+          </article>
+
+          <article class="reveal reveal-delay-3 group rounded-3xl bg-card border border-soft p-6 flex flex-col justify-between gap-6 hover-lift shadow-soft">
+            <div class="flex flex-col gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-accent-soft text-accent group-hover:bg-[#B81D29] group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">workspace_premium</span>
+              </span>
+              <h3 class="font-display font-bold text-xl text-main">بناء البراند الشخصي</h3>
+              <p class="text-sm leading-relaxed text-muted">
+                تحديد نبرة الصوت والتموضع التنافسي حتى يصبح اسمك الخيار الأول فور حاجة العميل لمجالك.
+              </p>
+            </div>
+            <span dir="ltr" class="pt-4 border-t border-soft text-xs font-mono text-subtle text-right">Positioning • Identity</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS TIMELINE -->
+    <section id="process" class="py-16 lg:py-24 bg-alt border-y border-soft">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col gap-12">
+        <div class="reveal text-center max-w-2xl mx-auto flex flex-col gap-2.5">
+          <span class="text-xs font-bold text-accent">رحلة بسيطة وواضحة</span>
+          <h2 class="font-display font-extrabold text-3xl lg:text-4xl text-main">
+            كيف نعمل معك في 4 خطوات؟
+          </h2>
+          <p class="text-sm sm:text-base text-muted">
+            صممنا سير العمل ليناسب جدول الأطباء وأصحاب الأعمال المزدحم.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          <!-- Connector line on desktop -->
+          <div class="hidden lg:block absolute top-11 inset-x-16 h-px bg-[var(--border-strong)]" aria-hidden="true"></div>
+
+          <div class="reveal relative z-10 flex flex-col gap-4 rounded-3xl bg-card border border-soft p-6 shadow-soft">
+            <span class="w-12 h-12 rounded-2xl bg-accent text-white font-mono font-bold text-sm flex items-center justify-center shadow-soft">01</span>
+            <h3 class="font-display font-bold text-lg text-main">تحليل وخطة مجانية</h3>
+            <p class="text-sm leading-relaxed text-muted">نراجع حساباتك الحالية ومنافسيك، ثم نحدد نوع المحتوى والميزانية الأنسب لهدفك.</p>
+          </div>
+
+          <div class="reveal reveal-delay-1 relative z-10 flex flex-col gap-4 rounded-3xl bg-card border border-soft p-6 shadow-soft">
+            <span class="w-12 h-12 rounded-2xl bg-accent text-white font-mono font-bold text-sm flex items-center justify-center shadow-soft">02</span>
+            <h3 class="font-display font-bold text-lg text-main">سكريبتات ويوم تصوير واحد</h3>
+            <p class="text-sm leading-relaxed text-muted">نصل إليك بمعداتنا ونصور محتوى الشهر كاملاً في جلسة مريحة ومنظمة لا تعطل عملك.</p>
+          </div>
+
+          <div class="reveal reveal-delay-2 relative z-10 flex flex-col gap-4 rounded-3xl bg-card border border-soft p-6 shadow-soft">
+            <span class="w-12 h-12 rounded-2xl bg-accent text-white font-mono font-bold text-sm flex items-center justify-center shadow-soft">03</span>
+            <h3 class="font-display font-bold text-lg text-main">مونتاج ونشر وإعلانات</h3>
+            <p class="text-sm leading-relaxed text-muted">نمنتج الفيديوهات ونطلق الحملات الممولة لاستهداف العملاء المهتمين بخدماتك فعلاً.</p>
+          </div>
+
+          <div class="reveal reveal-delay-3 relative z-10 flex flex-col gap-4 rounded-3xl bg-card border border-soft p-6 shadow-soft">
+            <span class="w-12 h-12 rounded-2xl bg-teal text-white font-mono font-bold text-sm flex items-center justify-center shadow-soft">04</span>
+            <h3 class="font-display font-bold text-lg text-main">تحسين وتضاعف الحجوزات</h3>
+            <p class="text-sm leading-relaxed text-muted">نقرأ أرقام الرسائل والحجوزات أسبوعياً ونضخ الميزانية في الإعلانات الأعلى عائداً.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LEAD ESTIMATOR / PLAN RECOMMENDER -->
+    <section id="estimator" class="py-16 lg:py-24 bg-page">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto flex flex-col gap-2.5 mb-10">
+          <span class="text-xs font-bold text-accent">أداة مساعدة سريعة</span>
+          <h2 class="font-display font-extrabold text-3xl lg:text-4xl text-main">
+            احسب خطتك المناسبة في 20 ثانية
+          </h2>
+          <p class="text-sm sm:text-base text-muted">
+            اختر 3 تفاصيل بسيطة ونعطيك توصية عملية مبدئية قبل مكالمة الاستشارة.
+          </p>
+        </div>
+
+        <div class="reveal rounded-3xl bg-card border border-soft shadow-card p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Controls -->
+          <div class="lg:col-span-7 flex flex-col gap-6 justify-center">
+            <div class="flex flex-col gap-2.5">
+              <span class="text-sm font-bold text-main">1. ما هو مجالك؟</span>
+              <div class="flex flex-wrap gap-2.5" data-group="sector">
+                <button type="button" class="pill-option px-4 py-2.5 rounded-full text-sm font-semibold" data-value="clinic" aria-pressed="true">طبيب / عيادة</button>
+                <button type="button" class="pill-option px-4 py-2.5 rounded-full text-sm font-semibold" data-value="chef" aria-pressed="false">شيف / مطعم</button>
+                <button type="button" class="pill-option px-4 py-2.5 rounded-full text-sm font-semibold" data-value="public" aria-pressed="false">شخصية عامة</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <span class="text-sm font-bold text-main">2. ما هدفك الأساسي الآن؟</span>
+              <div class="flex flex-wrap gap-2.5" data-group="goal">
+                <button type="button" class="pill-option px-4 py-2.5 rounded-full text-sm font-semibold" data-value="bookings" aria-pressed="true">مضاعفة الحجوزات والمبيعات</button>
+                <button type="button" class="pill-option px-4 py-2.5 rounded-full text-sm font-semibold" data-value="awareness" aria-pressed="false">انتشار واسع ومتابعين جدد</button>
+                <button type="button" class="pill-option px-4 py-2.5 rounded-full text-sm font-semibold" data-value="brand" aria-pressed="false">بناء براند وثقة طويلة المدى</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <span class="text-sm font-bold text-main">3. وضع حساباتك حالياً؟</span>
+              <div class="flex flex-wrap gap-2.5" data-group="stage">
+                <button type="button" class="pill-option px-4 py-2.5 rounded-full text-sm font-semibold" data-value="new" aria-pressed="true">بداية جديدة</button>
+                <button type="button" class="pill-option px-4 py-2.5 rounded-full text-sm font-semibold" data-value="active" aria-pressed="false">موجود لكن النتائج ضعيفة</button>
+                <button type="button" class="pill-option px-4 py-2.5 rounded-full text-sm font-semibold" data-value="scale" aria-pressed="false">ناجح وأريد التوسع</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Recommendation Output -->
+          <div class="lg:col-span-5 rounded-2xl bg-dark-panel text-white p-6 lg:p-7 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F4A6AC]">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">auto_awesome</span>
+                  الخطة المقترحة لك
+                </span>
+                <span id="est-duration" class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-mono">60-90 يوم</span>
+              </div>
+
+              <h3 id="est-title" class="font-display font-extrabold text-2xl leading-snug">
+                باقة نمو العيادات المتكاملة
+              </h3>
+
+              <p id="est-desc" class="text-sm leading-relaxed text-white/75">
+                تركز على فيديوهات توعوية تبني ثقة المريض من داخل العيادة مع حملات رسائل وحجوزات مستهدفة جغرافياً.
+              </p>
+
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                  <span class="block text-xs text-white/60 mb-1">الإنتاج الشهري</span>
+                  <span id="est-reels" class="font-display font-bold text-base">8–12 ريلز احترافي</span>
+                </div>
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                  <span class="block text-xs text-white/60 mb-1">المنصات الأهم</span>
+                  <span id="est-platforms" class="font-display font-bold text-base">Meta + TikTok</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <button id="est-apply-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full btn-primary text-sm font-bold">
+                <span>اعتمد الخطة واحجز استشارتك</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+              </button>
+              <a id="est-wa-link" href="#book" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full border border-white/20 hover:border-white/45 text-white text-xs font-semibold transition-colors">
+                <svg class="w-4 h-4 text-[#25D366] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                <span>أرسل تفاصيل الخطة عبر واتساب</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF / CASE STUDIES SECTION -->
+    <section id="proof" class="py-16 lg:py-24 bg-alt border-y border-soft">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col gap-10">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl flex flex-col gap-2.5">
+            <span class="text-xs font-bold text-accent">إثبات من شغلنا</span>
+            <h2 class="font-display font-extrabold text-3xl lg:text-4xl text-main">
+              نتائج حقيقية تتحدث بالأرقام
+            </h2>
+            <p class="text-sm sm:text-base text-muted">
+              اضغط على أي حالة عمل لاستعراض التحدي، طريقة التنفيذ، والأرقام المحققة.
+            </p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div role="tablist" aria-label="تصفية نماذج الأعمال حسب القطاع" class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-card border border-soft shadow-soft self-start lg:self-auto">
+            <button role="tab" aria-selected="true" data-filter="all" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold">الكل</button>
+            <button role="tab" aria-selected="false" data-filter="doctors" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold">أطباء وعيادات</button>
+            <button role="tab" aria-selected="false" data-filter="chefs" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold">شيفات ومطاعم</button>
+            <button role="tab" aria-selected="false" data-filter="public" class="tab-btn px-4 py-2 rounded-full text-sm font-semibold">شخصيات عامة</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Case 1 -->
+          <article data-category="doctors" data-case-id="karim" class="case-card reveal rounded-3xl bg-card border border-soft overflow-hidden flex flex-col justify-between shadow-soft hover-lift">
+            <div>
+              <div class="relative h-56 overflow-hidden bg-alt">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="د. كريم المنصور في عيادة طب وتجميل الأسنان" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-teal text-white text-xs font-bold shadow-sm">عيادة أسنان وتجميل</span>
+                <span class="absolute top-4 left-4 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-semibold">90 يوم</span>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <h3 class="font-display font-bold text-xl text-main">د. كريم المنصور</h3>
+                <p class="text-sm leading-relaxed text-muted">
+                  إنتاج 24 ريلز توعوي من داخل العيادة مع حملات استهداف مباشر لحالات الابتسامة والزراعة.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-4">
+              <div class="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-alt border border-soft text-center">
+                <div>
+                  <span dir="ltr" class="inline-block font-display font-black text-lg text-accent tabular-nums">+340%</span>
+                  <span class="block text-[11px] text-muted">نمو الحجوزات</span>
+                </div>
+                <div class="border-x border-soft px-1">
+                  <span dir="ltr" class="inline-block font-display font-black text-lg text-main tabular-nums">2.4M</span>
+                  <span class="block text-[11px] text-muted">مشاهدة</span>
+                </div>
+                <div>
+                  <span dir="ltr" class="inline-block font-display font-black text-lg text-teal tabular-nums">-48%</span>
+                  <span class="block text-[11px] text-muted">تكلفة الحجز</span>
+                </div>
+              </div>
+              <button type="button" class="open-case-btn w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border border-soft bg-page hover:border-[#B81D29] text-sm font-semibold text-main transition-colors">
+                <span>استعرض تفاصيل الحالة</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article data-category="chefs" data-case-id="omar" class="case-card reveal reveal-delay-1 rounded-3xl bg-card border border-soft overflow-hidden flex flex-col justify-between shadow-soft hover-lift">
+            <div>
+              <div class="relative h-56 overflow-hidden bg-alt">
+                <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=80" alt="شيف عمر الشاذلي أثناء تصوير فيديو ريلز في المطبخ" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-accent text-white text-xs font-bold shadow-sm">شيف ومطعم</span>
+                <span class="absolute top-4 left-4 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-semibold">4 أشهر</span>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <h3 class="font-display font-bold text-xl text-main">شيف عمر الشاذلي</h3>
+                <p class="text-sm leading-relaxed text-muted">
+                  تطوير سلسلة وصفات سريعة وتصوير أطباق المطعم بأسلوب سينمائي حقق انتشاراً واسعاً.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-4">
+              <div class="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-alt border border-soft text-center">
+                <div>
+                  <span dir="ltr" class="inline-block font-display font-black text-lg text-accent tabular-nums">4.8M</span>
+                  <span class="block text-[11px] text-muted">مشاهدة ريلز</span>
+                </div>
+                <div class="border-x border-soft px-1">
+                  <span dir="ltr" class="inline-block font-display font-black text-lg text-main tabular-nums">185K</span>
+                  <span class="block text-[11px] text-muted">متابع جديد</span>
+                </div>
+                <div>
+                  <span dir="ltr" class="inline-block font-display font-black text-lg text-teal tabular-nums">3x</span>
+                  <span class="block text-[11px] text-muted">حجوزات</span>
+                </div>
+              </div>
+              <button type="button" class="open-case-btn w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border border-soft bg-page hover:border-[#B81D29] text-sm font-semibold text-main transition-colors">
+                <span>استعرض تفاصيل الحالة</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article data-category="public" data-case-id="tarek" class="case-card reveal reveal-delay-2 rounded-3xl bg-card border border-soft overflow-hidden flex flex-col justify-between shadow-soft hover-lift">
+            <div>
+              <div class="relative h-56 overflow-hidden bg-alt">
+                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80" alt="طارق سليم أثناء تسجيل حلقة بودكاست ومحتوى سوشيال ميديا" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-dark-panel text-white text-xs font-bold shadow-sm">شخصية عامة</span>
+                <span class="absolute top-4 left-4 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-semibold">6 أشهر</span>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <h3 class="font-display font-bold text-xl text-main">طارق سليم — بودكاست وإعلام</h3>
+                <p class="text-sm leading-relaxed text-muted">
+                  إدارة كاملة للظهور الرقمي واقتطاع أقوى لحظات البودكاست وتنسيق الحضور على إنستجرام وتيك توك.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex flex-col gap-4">
+              <div class="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-alt border border-soft text-center">
+                <div>
+                  <span dir="ltr" class="inline-block font-display font-black text-lg text-accent tabular-nums">1.9M</span>
+                  <span class="block text-[11px] text-muted">وصول شهري</span>
+                </div>
+                <div class="border-x border-soft px-1">
+                  <span dir="ltr" class="inline-block font-display font-black text-lg text-main tabular-nums">+210%</span>
+                  <span class="block text-[11px] text-muted">نمو التفاعل</span>
+                </div>
+                <div>
+                  <span dir="ltr" class="inline-block font-display font-black text-lg text-teal tabular-nums">12</span>
+                  <span class="block text-[11px] text-muted">رعاية</span>
+                </div>
+              </div>
+              <button type="button" class="open-case-btn w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl border border-soft bg-page hover:border-[#B81D29] text-sm font-semibold text-main transition-colors">
+                <span>استعرض تفاصيل الحالة</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="py-16 lg:py-24 bg-page">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col gap-10">
+        <div class="reveal flex flex-col gap-2.5 max-w-2xl">
+          <span class="text-xs font-bold text-accent">آراء العملاء</span>
+          <h2 class="font-display font-extrabold text-3xl lg:text-4xl text-main">
+            ماذا يقول عملاؤنا بعد الشراكة معنا؟
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <article class="reveal rounded-3xl bg-card border border-soft p-8 lg:p-10 flex flex-col justify-between gap-7 shadow-soft hover-lift">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center gap-1 text-[#D97706]" aria-label="تقييم 5 من 5">
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">star</span>
+              </div>
+              <p class="text-lg leading-relaxed text-main">
+                «من أول شهر تصوير مع فريق MadMen لاحظنا فرقاً واضحاً في نوعية المرضى الذين يحجزون في العيادة؛ المريض يأتي وهو يثق فينا مسبقاً لأنه شاهد شرحنا على السوشيال ميديا.»
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-5 border-t border-soft gap-3">
+              <div class="flex items-center gap-3.5">
+                <span class="w-12 h-12 rounded-full bg-teal-soft text-teal font-display font-extrabold text-base flex items-center justify-center shrink-0">س</span>
+                <div>
+                  <span class="block font-display font-bold text-base text-main">د. سارة عبد الرحمن</span>
+                  <span class="block text-xs text-muted">مؤسسة عيادات ديرما كير للجلدية والليزر</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-3xl text-accent/40" aria-hidden="true">format_quote</span>
+            </div>
+          </article>
+
+          <article class="reveal reveal-delay-1 rounded-3xl bg-card border border-soft p-8 lg:p-10 flex flex-col justify-between gap-7 shadow-soft hover-lift">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center gap-1 text-[#D97706]" aria-label="تقييم 5 من 5">
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">star</span>
+              </div>
+              <p class="text-lg leading-relaxed text-main">
+                «الفيديوهات التي أنتجتها الشركة لم ترفع المشاهدات فقط، بل ملأت حجوزات عطلة نهاية الأسبوع في المطعم لأول مرة من المحتوى العضوي وحده.»
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-5 border-t border-soft gap-3">
+              <div class="flex items-center gap-3.5">
+                <span class="w-12 h-12 rounded-full bg-accent-soft text-accent font-display font-extrabold text-base flex items-center justify-center shrink-0">ع</span>
+                <div>
+                  <span class="block font-display font-bold text-base text-main">شيف عمر الشاذلي</span>
+                  <span class="block text-xs text-muted">الشيف التنفيذي ومالك مطعم لو ميزون</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-3xl text-accent/40" aria-hidden="true">format_quote</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION SECTION -->
+    <section id="faq" class="py-16 lg:py-24 bg-alt border-t border-soft">
+      <div class="max-w-4xl mx-auto px-5 lg:px-8 flex flex-col gap-10">
+        <div class="reveal text-center flex flex-col gap-2.5">
+          <span class="text-xs font-bold text-accent">إجابات سريعة قبل الحجز</span>
+          <h2 class="font-display font-extrabold text-3xl lg:text-4xl text-main">
+            الأسئلة الأكثر تكراراً
+          </h2>
+        </div>
+
+        <div class="reveal flex flex-col gap-3">
+          <div class="accordion-item rounded-2xl bg-card border border-soft overflow-hidden" data-open="true">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-right font-display font-bold text-base sm:text-lg text-main" aria-expanded="true">
+              <span>كم يستغرق التصوير من وقتي شهرياً؟</span>
+              <span class="accordion-icon material-symbols-outlined text-2xl text-accent shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="px-6 pb-5 text-sm sm:text-base leading-relaxed text-muted">
+                  في أغلب الحالات ننجز محتوى الشهر بالكامل في يوم تصوير واحد فقط داخل عيادتك أو موقع عملك (من 3 إلى 4 ساعات)، مع تجهيز السكريبتات مسبقاً بالكامل حتى لا تضيع وقتك.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item rounded-2xl bg-card border border-soft overflow-hidden" data-open="false">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-right font-display font-bold text-base sm:text-lg text-main" aria-expanded="false">
+              <span>من يكتب السكريبتات الطبية ويضمن دقتها؟</span>
+              <span class="accordion-icon material-symbols-outlined text-2xl text-accent shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="px-6 pb-5 text-sm sm:text-base leading-relaxed text-muted">
+                  فريق المحتوى لدينا يجهز الأفكار والخطافات التسويقية بلغة مبسطة يفهمها المريض، ثم تُرسل لك قبل التصوير للمراجعة الطبية واعتماد المعلومات بالكامل.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item rounded-2xl bg-card border border-soft overflow-hidden" data-open="false">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-right font-display font-bold text-base sm:text-lg text-main" aria-expanded="false">
+              <span>هل تقدمون الخدمة خارج القاهرة؟</span>
+              <span class="accordion-icon material-symbols-outlined text-2xl text-accent shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="px-6 pb-5 text-sm sm:text-base leading-relaxed text-muted">
+                  نعم، فريق الإنتاج يتحرك لمحافظات الدلتا والإسكندرية، كما نقدم خدمات إدارة الحسابات والمونتاج والحملات الإعلانية عن بُعد للعملاء داخل مصر والخليج.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item rounded-2xl bg-card border border-soft overflow-hidden" data-open="false">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-right font-display font-bold text-base sm:text-lg text-main" aria-expanded="false">
+              <span>متى أبدأ ألاحظ زيادة فعلية في الحجوزات؟</span>
+              <span class="accordion-icon material-symbols-outlined text-2xl text-accent shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="px-6 pb-5 text-sm sm:text-base leading-relaxed text-muted">
+                  الاستفسارات المباشرة تبدأ مع إطلاق أول حملة إعلانية خلال أول أسبوعين من النشر، بينما يظهر الأثر الأكبر في ثبات الحجوزات وانخفاض تكلفتها عادة بين اليوم 60 و90.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item rounded-2xl bg-card border border-soft overflow-hidden" data-open="false">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-right font-display font-bold text-base sm:text-lg text-main" aria-expanded="false">
+              <span>هل هناك إلزام بعقد طويل الأجل؟</span>
+              <span class="accordion-icon material-symbols-outlined text-2xl text-accent shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="px-6 pb-5 text-sm sm:text-base leading-relaxed text-muted">
+                  نبدأ دائماً بخطة شهرية واضحة بأهداف ومؤشرات قياس متفق عليها؛ التزامنا معك يستمر بسبب النتائج الملموسة وليس بسبب قيود التعاقد.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CONVERSION / BOOKING SECTION -->
+    <section id="book" class="py-16 lg:py-24 bg-page">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8">
+        <div class="reveal relative rounded-[32px] bg-dark-panel text-white p-7 sm:p-10 lg:p-14 border border-dark-soft overflow-hidden shadow-float">
+          <!-- Subtle ambient crimson corner glow -->
+          <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#B81D29]/25 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Reassurance Copy -->
+            <div class="lg:col-span-6 flex flex-col gap-6">
+              <span class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white/10 text-xs font-semibold text-white/90">
+                <span class="w-2 h-2 rounded-full bg-[#4ADE80] animate-rec" aria-hidden="true"></span>
+                <span>متاح استقبال 4 عملاء جدد هذا الشهر</span>
+              </span>
+
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-tight">
+                جاهز تكون الخيار الأول في مجالك؟
+              </h2>
+
+              <p class="text-base leading-relaxed text-white/75 max-w-lg">
+                احجز جلسة استشارية مجانية مدتها 20 دقيقة مع فريق MadMen. ستحصل فيها على قيمة حقيقية حتى لو لم نبدأ التعاون:
+              </p>
+
+              <ul class="flex flex-col gap-3.5 text-sm sm:text-base text-white/90">
+                <li class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-[#B81D29]/25 text-[#F4A6AC] flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">check</span>
+                  </span>
+                  <span>مراجعة سريعة لحساباتك الحالية ونقاط تسرب الحجوزات</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-[#B81D29]/25 text-[#F4A6AC] flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">check</span>
+                  </span>
+                  <span>مقترح 5 أفكار ريلز جاهزة للتصوير فوراً في تخصصك</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-[#B81D29]/25 text-[#F4A6AC] flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">check</span>
+                  </span>
+                  <span>تصور واقعي لميزانية الإعلانات والعائد المتوقع</span>
+                </li>
+              </ul>
+
+              <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-5 text-xs text-white/65">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base text-[#F4A6AC]" aria-hidden="true">schedule</span>
+                  نرد خلال 24 ساعة عمل
+                </span>
+                <button type="button" id="copy-handle-btn" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+                  <span dir="ltr">@madmenegypt</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Form Card -->
+            <div class="lg:col-span-6">
+              <div class="rounded-3xl bg-card text-main p-6 sm:p-8 shadow-float border border-soft">
+                <form id="consultation-form" class="flex flex-col gap-4" novalidate>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="client-name" class="text-sm font-bold text-main">الاسم أو اسم العيادة / المشروع</label>
+                    <input id="client-name" type="text" required placeholder="مثال: د. أحمد محمود — عيادة أسنان" class="field-input w-full rounded-xl px-4 py-3 text-sm sm:text-base">
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-1.5">
+                      <label for="client-sector" class="text-sm font-bold text-main">التخصص</label>
+                      <select id="client-sector" class="field-input w-full rounded-xl px-4 py-3 text-sm sm:text-base">
+                        <option value="clinic">طبيب / عيادة أو مركز طبي</option>
+                        <option value="chef">شيف / مطعم أو كافيه</option>
+                        <option value="public">شخصية عامة / صانع محتوى</option>
+                        <option value="other">نشاط آخر</option>
+                      </select>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                      <label for="client-phone" class="text-sm font-bold text-main">رقم الواتساب</label>
+                      <input id="client-phone" type="tel" required dir="ltr" placeholder="010 0000 0000" class="field-input w-full rounded-xl px-4 py-3 font-mono text-sm sm:text-base text-right">
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="client-notes" class="text-sm font-bold text-main">رابط حسابك أو هدفك باختصار <span class="text-subtle font-normal">(اختياري)</span></label>
+                    <textarea id="client-notes" rows="2" placeholder="اكتب رابط إنستجرام أو هدفك الأساسي خلال الشهور القادمة..." class="field-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+                  </div>
+
+                  <p id="form-error" hidden class="text-xs font-semibold text-accent bg-accent-soft px-3.5 py-2.5 rounded-xl"></p>
+
+                  <button id="form-submit-btn" type="submit" class="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-full btn-primary text-base font-bold mt-1">
+                    <span id="submit-label">احجز جلستك المجانية الآن</span>
+                    <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+                  </button>
+
+                  <p class="text-center text-xs text-subtle">
+                    بياناتك سرية تماماً وتُستخدم فقط للتواصل بخصوص استشارتك.
+                  </p>
+                </form>
+
+                <!-- Success State -->
+                <div id="form-success" hidden class="py-6 flex flex-col items-center text-center gap-4">
+                  <span class="w-16 h-16 rounded-full bg-teal-soft text-teal flex items-center justify-center">
+                    <span class="material-symbols-outlined text-4xl" aria-hidden="true">task_alt</span>
+                  </span>
+                  <h3 class="font-display font-extrabold text-2xl text-main">تم استلام طلبك بنجاح</h3>
+                  <p id="success-summary" class="text-sm leading-relaxed text-muted max-w-sm">
+                    سيتواصل معك فريق MadMen خلال 24 ساعة مع مقترح الخطة المبدئية.
+                  </p>
+                  <div class="w-full flex flex-col sm:flex-row gap-3 pt-2">
+                    <a id="success-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold transition-colors">
+                      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                      </svg>
+                      <span>ابدأ المحادثة الآن واتساب</span>
+                    </a>
+                    <button id="reset-form-btn" type="button" class="px-5 py-3 rounded-full btn-secondary text-sm font-semibold">
+                      طلب جديد
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark-panel text-white/80 py-12 border-t border-dark-soft">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col gap-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-center gap-3.5">
+          <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#C81E2B] to-[#8F111C] text-white flex items-center justify-center font-display font-black text-lg shrink-0" aria-hidden="true">MM</span>
+          <div>
+            <span class="block font-display font-extrabold text-lg text-white">MadMen Production</span>
+            <span class="block text-xs text-white/60">تسويق وإنتاج إعلامي منذ 2015 • القاهرة، مصر</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-sm">
+          <a href="#sectors" class="hover:text-white transition-colors">القطاعات</a>
+          <a href="#services" class="hover:text-white transition-colors">الخدمات</a>
+          <a href="#proof" class="hover:text-white transition-colors">النتائج</a>
+          <a href="#estimator" class="hover:text-white transition-colors">احسب خطتك</a>
+          <a href="#book" class="hover:text-white transition-colors">احجز استشارة</a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+        <span dir="ltr">@madmenegypt • madmeneg.com</span>
+        <span>جميع الحقوق محفوظة لوكالة MadMen © 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY QUICK-VIEW MODAL -->
+  <div id="case-modal" data-open="false" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="modal-panel relative w-full max-w-2xl rounded-3xl bg-card border border-soft shadow-float overflow-hidden max-h-[90vh] flex flex-col">
+      <button id="modal-close" type="button" aria-label="إغلاق النافذة" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-colors">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+      </button>
+
+      <div class="overflow-y-auto">
+        <img id="modal-img" src="" alt="" class="w-full h-56 object-cover bg-alt">
+        <div class="p-6 sm:p-8 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-badge" class="px-3 py-1 rounded-full bg-teal-soft text-teal text-xs font-bold"></span>
+            <span id="modal-duration" class="px-3 py-1 rounded-full bg-alt text-muted text-xs font-semibold"></span>
+          </div>
+
+          <h3 id="modal-title" class="font-display font-extrabold text-2xl text-main"></h3>
+
+          <div id="modal-metrics" class="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-alt border border-soft text-center"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl border border-soft bg-page">
+              <span class="block text-xs font-bold text-accent mb-1.5">التحدي</span>
+              <p id="modal-challenge" class="text-sm leading-relaxed text-muted"></p>
+            </div>
+            <div class="p-4 rounded-2xl border border-soft bg-page">
+              <span class="block text-xs font-bold text-teal mb-1.5">ما نفذناه</span>
+              <p id="modal-solution" class="text-sm leading-relaxed text-muted"></p>
+            </div>
+          </div>
+
+          <button id="modal-cta-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full btn-primary text-sm font-bold">
+            <span>أريد نتيجة مشابهة لمشروعي</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON (DESKTOP - RIGHT SIDE) -->
+  <a id="floating-wa" href="#" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب" class="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 group">
+    <span class="relative wa-ring w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-float transition-all duration-200 group-hover:scale-105 shrink-0">
+      <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </span>
+    <span class="opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 px-3.5 py-2 rounded-full bg-card border border-soft shadow-card text-xs font-bold text-main whitespace-nowrap pointer-events-none">
+      تواصل سريع عبر واتساب
+    </span>
+  </a>
+
+  <!-- STICKY MOBILE CTA BAR -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-header px-4 py-3 flex items-center gap-2.5 border-t border-soft">
+    <a id="mobile-wa-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب" class="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shrink-0 shadow-soft transition-colors">
+      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </a>
+    <a href="#book" class="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-full btn-primary text-sm font-bold">
+      <span class="material-symbols-outlined text-lg" aria-hidden="true">calendar_month</span>
+      <span>احجز استشارة مجانية</span>
+    </a>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" hidden class="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-dark-panel text-white text-xs font-bold shadow-float border border-white/10"></div>
+
+  <script>
+    (function () {
+      // استبدل هذا الرقم برقم الواتساب الحقيقي للوكالة (بصيغة دولية بدون +)
+      var AGENCY_WHATSAPP = '201000000000';
+
+      function buildWaUrl(message) {
+        return 'https://wa.me/' + AGENCY_WHATSAPP + '?text=' + encodeURIComponent(message);
+      }
+
+      function showToast(text) {
+        var toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = text;
+        toast.removeAttribute('hidden');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(function () {
+          toast.setAttribute('hidden', '');
+        }, 2600);
+      }
+
+      // Initialize default WhatsApp links
+      var defaultWa = buildWaUrl('مرحباً فريق MadMen، أرغب في حجز استشارة مجانية لتسويق مشروعي.');
+      var floatingWa = document.getElementById('floating-wa');
+      var mobileWa = document.getElementById('mobile-wa-btn');
+      if (floatingWa) floatingWa.href = defaultWa;
+      if (mobileWa) mobileWa.href = defaultWa;
+
+      // Dark / Light Eye-Care Theme Toggle
+      var themeToggle = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      var savedTheme = localStorage.getItem('madmen-theme');
+      if (savedTheme === 'dark') applyTheme(true);
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          var willBeDark = !document.documentElement.classList.contains('dark');
+          applyTheme(willBeDark);
+          localStorage.setItem('madmen-theme', willBeDark ? 'dark' : 'light');
+        });
+      }
+
+      // Scroll Progress Bar
+      var progressBar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', function () {
+        if (!progressBar) return;
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + '%';
+      }, { passive: true });
+
+      // Mobile Navigation Drawer
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var mobileIcon = document.getElementById('mobile-menu-icon');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+            if (mobileIcon) mobileIcon.textContent = 'close';
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            if (mobileIcon) mobileIcon.textContent = 'menu';
+          }
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            if (mobileIcon) mobileIcon.textContent = 'menu';
+          });
+        });
+      }
+
+      // Scroll Reveal Observer
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var revealObs = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { revealObs.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // Animated KPI Counters
+      var counters = document.querySelectorAll('.count-up');
+      function animateCounter(el) {
+        var target = parseInt(el.getAttribute('data-target'), 10) || 0;
+        var prefix = el.getAttribute('data-prefix') || '';
+        var suffix = el.getAttribute('data-suffix') || '';
+        var duration = 1200;
+        var start = performance.now();
+        function frame(now) {
+          var progress = Math.min(1, (now - start) / duration);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var current = Math.round(eased * target);
+          el.textContent = prefix + current + suffix;
+          if (progress < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+      if ('IntersectionObserver' in window && counters.length) {
+        var counterObs = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.5 });
+        counters.forEach(function (c) { counterObs.observe(c); });
+      }
+
+      // Sector quick-select buttons -> jump to booking form
+      var sectorSelect = document.getElementById('client-sector');
+      var notesField = document.getElementById('client-notes');
+      document.querySelectorAll('.sector-cta').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var value = btn.getAttribute('data-select-sector');
+          if (sectorSelect && value) sectorSelect.value = value;
+          var bookSection = document.getElementById('book');
+          if (bookSection) bookSection.scrollIntoView({ behavior: 'smooth' });
+          setTimeout(function () {
+            var nameInput = document.getElementById('client-name');
+            if (nameInput) nameInput.focus();
+          }, 600);
+        });
+      });
+
+      // Interactive Plan Estimator
+      var estState = { sector: 'clinic', goal: 'bookings', stage: 'new' };
+      var estPlans = {
+        clinic: {
+          title: 'باقة نمو العيادات المتكاملة',
+          desc: 'تركز على فيديوهات توعوية تبني ثقة المريض من داخل العيادة مع حملات رسائل وحجوزات مستهدفة جغرافياً.',
+          reels: '8–12 ريلز احترافي',
+          platforms: 'Meta + TikTok',
+          label: 'طبيب / عيادة'
+        },
+        chef: {
+          title: 'باقة انتشار المطاعم والشيفات',
+          desc: 'تصوير طعام سينمائي ومونتاج سريع يرفع الانتشار العضوي ويحوّل المشاهدات إلى حجوزات وطلبات يومية.',
+          reels: '10–16 ريلز شهي',
+          platforms: 'Instagram + TikTok',
+          label: 'شيف / مطعم'
+        },
+        public: {
+          title: 'باقة بناء الحضور الإعلامي',
+          desc: 'تصوير ومونتاج مقاطع البودكاست والرأي وصناعة هوية قوية تجذب المتابعين والرعايات النوعية.',
+          reels: '12–20 مقطع قصير',
+          platforms: 'IG + TikTok + YT',
+          label: 'شخصية عامة'
+        }
+      };
+      var goalLabels = {
+        bookings: 'مضاعفة الحجوزات والمبيعات',
+        awareness: 'انتشار واسع ومتابعين جدد',
+        brand: 'بناء براند وثقة طويلة المدى'
+      };
+      var stageMeta = {
+        new: { duration: '60–90 يوم', label: 'بداية جديدة' },
+        active: { duration: '30–60 يوم', label: 'موجود بنتائج ضعيفة' },
+        scale: { duration: '45–90 يوم', label: 'توسيع النطاق' }
+      };
+
+      function updateEstimator() {
+        var plan = estPlans[estState.sector];
+        var stage = stageMeta[estState.stage];
+        var estTitle = document.getElementById('est-title');
+        var estDesc = document.getElementById('est-desc');
+        var estReels = document.getElementById('est-reels');
+        var estPlatforms = document.getElementById('est-platforms');
+        var estDuration = document.getElementById('est-duration');
+        var estWa = document.getElementById('est-wa-link');
+
+        if (estTitle) estTitle.textContent = plan.title;
+        if (estDesc) estDesc.textContent = plan.desc + ' (تركيز الخطة: ' + goalLabels[estState.goal] + ').';
+        if (estReels) estReels.textContent = plan.reels;
+        if (estPlatforms) estPlatforms.textContent = plan.platforms;
+        if (estDuration) estDuration.textContent = stage.duration;
+
+        var waMsg = 'مرحباً MadMen، جربت أداة تحديد الخطة:\n- التخصص: ' + plan.label + '\n- الهدف: ' + goalLabels[estState.goal] + '\n- الوضع الحالي: ' + stage.label + '\nأرغب في تفاصيل ' + plan.title + '.';
+        if (estWa) estWa.href = buildWaUrl(waMsg);
+      }
+
+      document.querySelectorAll('[data-group]').forEach(function (group) {
+        var key = group.getAttribute('data-group');
+        group.querySelectorAll('.pill-option').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            group.querySelectorAll('.pill-option').forEach(function (b) {
+              b.setAttribute('aria-pressed', 'false');
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            estState[key] = btn.getAttribute('data-value');
+            updateEstimator();
+          });
+        });
+      });
+      updateEstimator();
+
+      var estApplyBtn = document.getElementById('est-apply-btn');
+      if (estApplyBtn) {
+        estApplyBtn.addEventListener('click', function () {
+          if (sectorSelect) sectorSelect.value = estState.sector;
+          if (notesField) {
+            notesField.value = 'الخطة المقترحة: ' + estPlans[estState.sector].title + ' | الهدف: ' + goalLabels[estState.goal] + ' | الوضع: ' + stageMeta[estState.stage].label;
+          }
+          var bookSection = document.getElementById('book');
+          if (bookSection) bookSection.scrollIntoView({ behavior: 'smooth' });
+          showToast('تم نقل تفاصيل خطتك إلى نموذج الحجز');
+        });
+      }
+
+      // Proof Tabs Filtering with smooth fade
+      var tabs = document.querySelectorAll('.tab-btn');
+      var cards = document.querySelectorAll('.case-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var match = filter === 'all' || card.getAttribute('data-category') === filter;
+            if (match) {
+              card.removeAttribute('hidden');
+              requestAnimationFrame(function () {
+                card.classList.remove('is-hidden-anim');
+              });
+            } else {
+              card.classList.add('is-hidden-anim');
+              setTimeout(function () {
+                if (card.classList.contains('is-hidden-anim')) {
+                  card.setAttribute('hidden', '');
+                }
+              }, 220);
+            }
+          });
+        });
+      });
+
+      // Case Study Modal
+      var caseData = {
+        karim: {
+          title: 'د. كريم المنصور — عيادة أسنان وتجميل',
+          badge: 'أطباء وعيادات',
+          sectorValue: 'clinic',
+          duration: '90 يوم تنفيذ',
+          img: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80',
+          metrics: [
+            { value: '+340%', label: 'نمو الحجوزات' },
+            { value: '2.4M', label: 'مشاهدة عضوية' },
+            { value: '-48%', label: 'تكلفة الحجز' }
+          ],
+          challenge: 'الاعتماد على إعلانات صور تقليدية مرتفعة التكلفة مع تردد المرضى قبل حجز جلسات التجميل والزراعة.',
+          solution: 'إنتاج 24 ريلز توعوي يجيب على أسئلة المرضى الشائعة من داخل العيادة مع حملات إعادة استهداف للمهتمين.'
+        },
+        omar: {
+          title: 'شيف عمر الشاذلي — مطعم لو ميزون',
+          badge: 'شيفات ومطاعم',
+          sectorValue: 'chef',
+          duration: '4 أشهر تنفيذ',
+          img: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=80',
+          metrics: [
+            { value: '4.8M', label: 'مشاهدة ريلز' },
+            { value: '185K', label: 'متابع جديد' },
+            { value: '3x', label: 'حجوزات المطعم' }
+          ],
+          challenge: 'وصول عضوي ضعيف وعدم امتلاء الطاولات في عطلات نهاية الأسبوع رغم جودة الطعام العالية.',
+          solution: 'سلسلة وصفات سريعة بتصوير سينمائي وإيقاع مونتاج جذاب ربطت كل فيديو بدعوة واضحة لحجز الطاولة.'
+        },
+        tarek: {
+          title: 'طارق سليم — بودكاست وإعلام',
+          badge: 'شخصيات عامة',
+          sectorValue: 'public',
+          duration: '6 أشهر تنفيذ',
+          img: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80',
+          metrics: [
+            { value: '1.9M', label: 'وصول شهري' },
+            { value: '+210%', label: 'نمو التفاعل' },
+            { value: '12', label: 'رعاية وشراكة' }
+          ],
+          challenge: 'حلقات طويلة بمشاهدات محدودة بدون خطة لتدوير المحتوى على المنصات القصيرة.',
+          solution: 'تحويل كل حلقة إلى 8–10 مقاطع مركزة بعناوين مثيرة وتصاميم ثابتة عززت الانتشار واستقطبت الرعايات.'
+        }
+      };
+
+      var modal = document.getElementById('case-modal');
+      var modalClose = document.getElementById('modal-close');
+      var activeCase = null;
+
+      function closeModal() {
+        if (modal) modal.setAttribute('data-open', 'false');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.open-case-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.case-card');
+          var id = card ? card.getAttribute('data-case-id') : null;
+          var info = id ? caseData[id] : null;
+          if (!info || !modal) return;
+          activeCase = info;
+
+          document.getElementById('modal-img').src = info.img;
+          document.getElementById('modal-img').alt = info.title;
+          document.getElementById('modal-title').textContent = info.title;
+          document.getElementById('modal-badge').textContent = info.badge;
+          document.getElementById('modal-duration').textContent = info.duration;
+          document.getElementById('modal-challenge').textContent = info.challenge;
+          document.getElementById('modal-solution').textContent = info.solution;
+
+          var metricsEl = document.getElementById('modal-metrics');
+          metricsEl.innerHTML = info.metrics.map(function (m, idx) {
+            var color = idx === 0 ? 'text-accent' : (idx === 2 ? 'text-teal' : 'text-main');
+            var border = idx === 1 ? 'border-x border-soft px-1' : '';
+            return '<div class="' + border + '"><span dir="ltr" class="inline-block font-display font-black text-xl ' + color + '">' + m.value + '</span><span class="block text-xs text-muted">' + m.label + '</span></div>';
+          }).join('');
+
+          modal.setAttribute('data-open', 'true');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal && modal.getAttribute('data-open') === 'true') {
+          closeModal();
+        }
+      });
+
+      var modalCta = document.getElementById('modal-cta-btn');
+      if (modalCta) {
+        modalCta.addEventListener('click', function () {
+          closeModal();
+          if (activeCase) {
+            if (sectorSelect) sectorSelect.value = activeCase.sectorValue;
+            if (notesField) notesField.value = 'أريد نتيجة مشابهة لنموذج عمل: ' + activeCase.title;
+          }
+          var bookSection = document.getElementById('book');
+          if (bookSection) bookSection.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      // FAQ Accordion
+      document.querySelectorAll('.accordion-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var item = trigger.closest('.accordion-item');
+          var isOpen = item.getAttribute('data-open') === 'true';
+          document.querySelectorAll('.accordion-item').forEach(function (other) {
+            other.setAttribute('data-open', 'false');
+            var otherBtn = other.querySelector('.accordion-trigger');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.setAttribute('data-open', 'true');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // Copy handle button
+      var copyBtn = document.getElementById('copy-handle-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText('@madmenegypt').then(function () {
+              showToast('تم نسخ @madmenegypt');
+            });
+          } else {
+            showToast('@madmenegypt');
+          }
+        });
+      }
+
+      // Consultation Form Validation & WhatsApp Handoff
+      var form = document.getElementById('consultation-form');
+      var formError = document.getElementById('form-error');
+      var formSuccess = document.getElementById('form-success');
+      var successSummary = document.getElementById('success-summary');
+      var successWaBtn = document.getElementById('success-wa-btn');
+      var resetFormBtn = document.getElementById('reset-form-btn');
+      var submitLabel = document.getElementById('submit-label');
+
+      var sectorNames = {
+        clinic: 'طبيب / عيادة أو مركز طبي',
+        chef: 'شيف / مطعم أو كافيه',
+        public: 'شخصية عامة / صانع محتوى',
+        other: 'نشاط آخر'
+      };
+
+      if (form && formSuccess) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('client-name').value.trim();
+          var sector = sectorSelect ? sectorSelect.value : 'clinic';
+          var phone = document.getElementById('client-phone').value.trim();
+          var notes = notesField ? notesField.value.trim() : '';
+
+          if (name.length < 2) {
+            formError.textContent = 'من فضلك اكتب الاسم أو اسم العيادة بشكل صحيح.';
+            formError.removeAttribute('hidden');
+            return;
+          }
+          var digitsOnly = phone.replace(/\D/g, '');
+          if (digitsOnly.length < 9) {
+            formError.textContent = 'من فضلك أدخل رقم واتساب صحيح (9 أرقام على الأقل).';
+            formError.removeAttribute('hidden');
+            return;
+          }
+
+          formError.setAttribute('hidden', '');
+          if (submitLabel) submitLabel.textContent = 'جارٍ إرسال الطلب...';
+
+          setTimeout(function () {
+            var waText = 'مرحباً فريق MadMen، أرسلت طلب استشارة مجانية:\n- الاسم: ' + name + '\n- التخصص: ' + (sectorNames[sector] || sector) + '\n- الواتساب: ' + phone + (notes ? '\n- تفاصيل: ' + notes : '');
+            if (successWaBtn) successWaBtn.href = buildWaUrl(waText);
+            if (successSummary) {
+              successSummary.textContent = 'شكراً لك يا ' + name + '. سيتواصل معك فريق MadMen خلال 24 ساعة، ويمكنك بدء المحادثة فوراً عبر واتساب بالأسفل.';
+            }
+            form.setAttribute('hidden', '');
+            formSuccess.removeAttribute('hidden');
+            if (submitLabel) submitLabel.textContent = 'احجز جلستك المجانية الآن';
+          }, 450);
+        });
+
+        if (resetFormBtn) {
+          resetFormBtn.addEventListener('click', function () {
+            form.reset();
+            formSuccess.setAttribute('hidden', '');
+            form.removeAttribute('hidden');
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
