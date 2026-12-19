@@ -248,18 +248,37 @@
       animation: waPulse 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
     }
 
-    /* Marquee ribbon */
-    .marquee-track {
+    /* Marquee ribbon (seamless circular loop on RTL/LTR & all screen sizes) */
+    .marquee-wrapper {
+      position: relative;
       display: flex;
-      width: max-content;
-      animation: marqueeScroll 34s linear infinite;
+      flex-direction: row;
+      width: 100%;
+      overflow: hidden;
+      direction: ltr;
     }
-    .marquee-wrapper:hover .marquee-track {
-      animation-play-state: paused;
+    .marquee-group {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 2.5rem;
+      min-width: 100%;
+      padding-inline: 1.25rem;
+      white-space: nowrap;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      animation: marqueeScroll 16s linear infinite;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .marquee-wrapper:hover .marquee-group {
+        animation-play-state: paused;
+      }
     }
     @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
     }
 
     /* Reveal on scroll */
@@ -601,28 +620,26 @@
     </section>
 
     <!-- TRUST MARQUEE BAND -->
-    <div class="bg-dark-panel text-white/85 py-4 border-y border-dark-soft overflow-hidden marquee-wrapper" aria-label="التخصصات والمنصات">
-      <div class="marquee-track" dir="ltr">
-        <div class="flex items-center gap-10 px-5 text-sm font-semibold whitespace-nowrap">
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Meta Business Ads</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>TikTok Creative</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Google Search Ads</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>عيادات الأسنان والتجميل</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>الجلدية والليزر</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>الشيفات والمطاعم الفاخرة</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>البودكاست والشخصيات العامة</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Instagram Reels</span>
-        </div>
-        <div class="flex items-center gap-10 px-5 text-sm font-semibold whitespace-nowrap" aria-hidden="true">
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Meta Business Ads</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>TikTok Creative</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Google Search Ads</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>عيادات الأسنان والتجميل</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>الجلدية والليزر</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>الشيفات والمطاعم الفاخرة</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>البودكاست والشخصيات العامة</span>
-          <span class="inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46]"></span>Instagram Reels</span>
-        </div>
+    <div class="bg-dark-panel text-white/85 py-4 border-y border-dark-soft marquee-wrapper" aria-label="التخصصات والمنصات">
+      <div class="marquee-group">
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span>Meta Business Ads</span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span>TikTok Creative</span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span>Google Search Ads</span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span><span dir="rtl">عيادات الأسنان والتجميل</span></span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span><span dir="rtl">الجلدية والليزر</span></span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span><span dir="rtl">الشيفات والمطاعم الفاخرة</span></span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span><span dir="rtl">البودكاست والشخصيات العامة</span></span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span>Instagram Reels</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span>Meta Business Ads</span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span>TikTok Creative</span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span>Google Search Ads</span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span><span dir="rtl">عيادات الأسنان والتجميل</span></span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span><span dir="rtl">الجلدية والليزر</span></span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span><span dir="rtl">الشيفات والمطاعم الفاخرة</span></span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span><span dir="rtl">البودكاست والشخصيات العامة</span></span>
+        <span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#E03A46] shrink-0"></span>Instagram Reels</span>
       </div>
     </div>
 
